@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #ffd1ff 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 10s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            text-align: center;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .question-page h1 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .big-heart {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            z-index: 100;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #e0e0e0 0%, #b0b0b0 100%);
+            color: #666;
+            transition: none;
+        }
+
+        /* Celebration page */
+        .celebration-page {
+            display: none;
+            text-align: center;
+        }
+
+        .celebration-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .celebration-page h1 {
+            font-size: 3em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .celebration-page .message {
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff1493;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .emoji-rain {
+            position: absolute;
+            font-size: 40px;
+            animation: emoji-fall 4s linear infinite;
+        }
+
+        @keyframes emoji-fall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <script>
+        // Create floating hearts in background
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Apology Page -->
+        <div class="apology-page" id="apologyPage">
+            <h1 style="color: #ff6b9d;">I'm Sorry 😔</h1>
+            <p style="font-size: 1.3em; color: #666; margin: 20px 0; line-height: 1.6;">
+                I'm really sorry for that recent incident.<br>
+                It wasn't my intention to hurt you.
+            </p>
+            <div class="big-heart">💔</div>
+            <h2 style="color: #ff1493; margin-top: 30px; font-size: 1.8em;">
+                Kya aapne mujhe maaf kar diya?
+            </h2>
+            <div class="buttons" style="margin-top: 30px;">
+                <button id="forgiveYesBtn" style="background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%); color: white;">Haan ✓</button>
+                <button id="forgiveNoBtn" style="background: linear-gradient(135deg, #e0e0e0 0%, #b0b0b0 100%); color: #666;">Nahi</button>
+            </div>
+        </div>
+
+        <!-- Please Forgive Page -->
+        <div class="please-page" id="pleasePage" style="display: none;">
+            <h1 style="color: #ff1493;">Please! 🥺</h1>
+            <div style="font-size: 80px; margin: 20px 0;">😢</div>
+            <p style="font-size: 1.5em; color: #ff6b9d; margin: 20px 0; font-weight: bold;">
+                Please maaf kar do na!
+            </p>
+            <p style="font-size: 1.2em; color: #666; margin: 15px 0;">
+                I really mean it... 💔
+            </p>
+            <div class="buttons" style="margin-top: 40px;">
+                <button id="pleaseYesBtn1" style="background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%); color: white;">Haan kar diya</button>
+                <button id="pleaseYesBtn2" style="background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%); color: white;">Bilkul kar diya</button>
+            </div>
+        </div>
+
+        <!-- Valentine Question Page -->
+        <div class="question-page" id="questionPage" style="display: none;">
+            <h1>Will You Be My Valentine?</h1>
+            <div class="big-heart">💖</div>
+            <div class="buttons">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Celebration Page -->
+        <div class="celebration-page" id="celebrationPage">
+            <h1>Yay! 🎉💖🎉</h1>
+            <div class="big-heart">❤️</div>
+            <p class="message">I'm so happy!</p>
+            <p class="message">You've made my day! 💕</p>
+            <div style="font-size: 4em; margin: 20px 0;">🥰✨💖✨🥰</div>
+        </div>
+    </div>
+
+    <script>
+        // Page elements
+        const apologyPage = document.getElementById('apologyPage');
+        const pleasePage = document.getElementById('pleasePage');
+        const questionPage = document.getElementById('questionPage');
+        const celebrationPage = document.getElementById('celebrationPage');
+        
+        // Apology page buttons
+        const forgiveYesBtn = document.getElementById('forgiveYesBtn');
+        const forgiveNoBtn = document.getElementById('forgiveNoBtn');
+        
+        // Please page buttons
+        const pleaseYesBtn1 = document.getElementById('pleaseYesBtn1');
+        const pleaseYesBtn2 = document.getElementById('pleaseYesBtn2');
+        
+        // Valentine page buttons
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        // Apology page - Yes button (go to Valentine page)
+        forgiveYesBtn.addEventListener('click', () => {
+            apologyPage.style.display = 'none';
+            questionPage.style.display = 'block';
+        });
+
+        // Apology page - No button (go to Please page)
+        forgiveNoBtn.addEventListener('click', () => {
+            apologyPage.style.display = 'none';
+            pleasePage.style.display = 'block';
+        });
+
+        // Please page - Both buttons go to Valentine page
+        pleaseYesBtn1.addEventListener('click', () => {
+            pleasePage.style.display = 'none';
+            questionPage.style.display = 'block';
+        });
+
+        pleaseYesBtn2.addEventListener('click', () => {
+            pleasePage.style.display = 'none';
+            questionPage.style.display = 'block';
+        });
+
+        // Function to move No button to random position
+        function moveNoButton() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // Get button dimensions
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Calculate random position (with some padding from edges)
+            const maxX = windowWidth - btnWidth - 50;
+            const maxY = windowHeight - btnHeight - 50;
+            
+            const randomX = Math.max(50, Math.random() * maxX);
+            const randomY = Math.max(50, Math.random() * maxY);
+            
+            // Apply fixed positioning and move it
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'none';
+        }
+
+        // Move No button on hover (desktop)
+        noBtn.addEventListener('mouseenter', moveNoButton);
+
+        // Move No button on touch start (mobile)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Move No button on click attempt
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Handle Yes button click
+        yesBtn.addEventListener('click', () => {
+            questionPage.style.display = 'none';
+            celebrationPage.classList.add('active');
+            
+            // Create confetti explosion
+            createConfetti();
+            
+            // Create emoji rain
+            createEmojiRain();
+        });
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = ['#ff1493', '#ff69b4', '#ffc0cb', '#ff6b9d', '#c06c84'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => confetti.remove(), 6000);
+            }
+        }
+
+        function createEmojiRain() {
+            const emojis = ['💕', '💖', '💗', '💓', '💝', '❤️', '🌹', '✨'];
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji-rain';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(emoji);
+                
+                // Remove after animation
+                setTimeout(() => emoji.remove(), 6000);
+            }
+        }
+    </script>
+</body>
+</html>
